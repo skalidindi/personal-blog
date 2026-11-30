@@ -225,8 +225,21 @@ pins aligned when updating runtime versions. See the
 [build image documentation](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/).
 
 GitHub Actions checks quality and runs the eight browser tests against the
-local Cloudflare Worker. Require these checks before merging pull requests;
+local Cloudflare Worker, then validates a Cloudflare deployment dry run.
+Require these checks before merging pull requests;
 Workers Builds runs `pnpm check` again before deploying each push to `main`.
+
+#### Dependency updates
+
+Dependabot opens one grouped npm PR and one grouped GitHub Actions PR per week,
+including major upgrades. Grouping npm updates keeps packages that share the
+lockfile together, including the Cloudflare CLI and Vite plugin.
+
+After CI succeeds, the auto-merge workflow verifies that the PR is still open,
+comes from Dependabot in this repository, and has the exact commit that passed
+CI. It waits for reported checks and merges that commit without bypassing
+repository rules. Failed checks or a changed commit prevent the merge. The
+privileged workflow does not check out or execute PR code.
 
 The setup follows the [vinext Cloudflare guide](https://vinext.dev/docs/deploying/cloudflare)
 and the installed `@vinext/cloudflare` adapters. Pages use the read-only Static
