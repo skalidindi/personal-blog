@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/"), lastModified: latestPostDate },
     { url: absoluteUrl("/blog"), lastModified: latestPostDate },
     { url: absoluteUrl("/blog/tags"), lastModified: latestPostDate },
+    { url: absoluteUrl("/projects") },
     ...tags.map((tag) => ({
       url: absoluteUrl(`/blog/tags/${tag.slug}`),
       lastModified: posts
