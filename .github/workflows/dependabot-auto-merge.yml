@@ -53,4 +53,12 @@ jobs:
           fi
 
           gh pr checks "$PR_NUMBER" --watch --fail-fast --interval 20
+
+          # main requires an approving review, which blocks the merge below. Approve only after every check passed
+          # on the tested commit. Needs Settings → Actions → General → "Allow GitHub Actions to create and approve
+          # pull requests".
+          if [[ "$(gh pr view "$PR_NUMBER" --json reviewDecision --jq .reviewDecision)" == "REVIEW_REQUIRED" ]]; then
+            gh pr review "$PR_NUMBER" --approve --body "CI passed on $TESTED_SHA. Approved by the Dependabot auto-merge workflow."
+          fi
+
           gh pr merge "$PR_NUMBER" --squash --match-head-commit "$TESTED_SHA"
