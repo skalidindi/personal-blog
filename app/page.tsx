@@ -1,5 +1,5 @@
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
-import { Mail, Rss } from "lucide-react";
+import { FolderGit2, Mail, Rss } from "lucide-react";
 
 import { LinkedInIcon } from "@/components/LinkedInIcon";
 import { SocialTag } from "@/components/SocialTag";
@@ -36,6 +36,12 @@ export default function Home() {
       title: "Blog",
       label: "Blog",
       svgIcon: <Rss size={16} />,
+    },
+    {
+      href: "/projects",
+      title: "Projects",
+      label: "Projects",
+      svgIcon: <FolderGit2 size={16} />,
     },
   ];
 

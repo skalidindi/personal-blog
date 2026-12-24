@@ -71,6 +71,10 @@ test("the homepage exposes navigation and canonical metadata", async ({
     "href",
     "/blog",
   );
+  await expect(page.getByRole("link", { name: "Projects" })).toHaveAttribute(
+    "href",
+    "/projects",
+  );
   await expectCanonical(page, "/");
 
   const wasDark = await page
