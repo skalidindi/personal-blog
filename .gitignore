@@ -59,3 +59,4 @@ next-env.d.ts
 /public/rss.xml
 /src/pages.gen.json
 /lighthouse-reports/
+/src/cards.gen.json

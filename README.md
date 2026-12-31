@@ -26,7 +26,7 @@ pnpm dev
 Open <http://localhost:3000>. `pnpm dev` enables Fast Refresh. `pnpm start`
 serves the most recent production build without watching source files.
 Restart the dev server after editing post metadata, media, or travel data.
-To rebuild only the globe, run `pnpm globe`.
+To rebuild the globe and its social card, run `pnpm globe`.
 
 ## Quality checks
 

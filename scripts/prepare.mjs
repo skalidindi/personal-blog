@@ -1,8 +1,9 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, copyFile } from "node:fs/promises";
 
 import sharp from "sharp";
 import { createServer } from "vite";
 
+import { renderCards } from "./cards.mjs";
 import { mdxPlugin } from "./mdx.ts";
 
 const production = !process.argv.includes("--dev");
@@ -107,40 +108,14 @@ try {
     "User-agent: *\nAllow: /\nSitemap: " + absoluteUrl("/sitemap.xml") + "\n",
   );
   await writeFile("public/rss.xml", buildRssFeed(published));
-  for (const post of [null, ...published]) {
-    const title = post?.title || siteConfig.name;
-    const lines = title.split(" ").reduce(
-      (acc, word) => {
-        if (acc.at(-1).length + word.length >= 27) acc.push(word);
-        else acc[acc.length - 1] += " " + word;
-        return acc;
-      },
-      [""],
+  const cards = await renderCards(siteConfig, published, tags);
+  await writeFile("src/cards.gen.json", JSON.stringify(cards));
+  await copyFile("public/images/cards/home.png", "public/images/home-og.png");
+  for (const post of published)
+    await copyFile(
+      "public/images/cards/post-" + post.slug + ".png",
+      "public/images/" + post.slug + "-og.png",
     );
-    const svg =
-      '<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#101421"/><g fill="#93a4ff" font-family="sans-serif" font-size="32"><text x="80" y="108">' +
-      escapeXml(siteConfig.url.hostname) +
-      "</text>" +
-      lines
-        .slice(0, 4)
-        .map(
-          (line, i) =>
-            '<text x="80" y="' +
-            (235 + i * 78) +
-            '" fill="#f5f6fc" font-weight="700" font-size="68">' +
-            escapeXml(line) +
-            "</text>",
-        )
-        .join("") +
-      '<text x="80" y="552">' +
-      (post
-        ? "Santosh Kalidindi · " + post.readingTimeMinutes + " min read"
-        : "Engineering notes · Projects · Travel") +
-      "</text></g></svg>";
-    await sharp(Buffer.from(svg))
-      .png()
-      .toFile("public/images/" + (post ? post.slug : "home") + "-og.png");
-  }
 } finally {
   await server.close();
 }
