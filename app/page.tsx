@@ -47,16 +47,28 @@ export default function Home() {
           />
           <WhereAmI />
           <div className="socials">
-            <a href="https://github.com/skalidindi" aria-label="GitHub">
+            <a
+              target="_blank"
+              rel="noopener noreferrer external"
+              href="https://github.com/skalidindi"
+              aria-label="GitHub"
+            >
               <SiGithub size={20} />
             </a>
             <a
+              target="_blank"
+              rel="noopener noreferrer external"
               href="https://www.linkedin.com/in/skalidin"
               aria-label="LinkedIn"
             >
               <LinkedInIcon width={19} height={19} />
             </a>
-            <a href="https://x.com/malfunkt1on" aria-label="X">
+            <a
+              target="_blank"
+              rel="noopener noreferrer external"
+              href="https://x.com/malfunkt1on"
+              aria-label="X"
+            >
               <SiX size={17} />
             </a>
             <a
