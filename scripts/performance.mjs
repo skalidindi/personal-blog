@@ -34,7 +34,12 @@ async function audit(path, attempt) {
       "--output=html",
       "--output-path=" + file,
     ],
-    { env: { ...process.env, CHROME_PATH: chromium.executablePath() } },
+    {
+      env: {
+        ...process.env,
+        CHROME_PATH: process.env.CHROME_PATH || chromium.executablePath(),
+      },
+    },
   );
   const report = JSON.parse(await readFile(file + ".report.json", "utf8"));
   if (
