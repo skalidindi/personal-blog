@@ -1,4 +1,5 @@
 export type Project = {
+  id: string;
   name: string;
   description: string;
   href: string;
@@ -8,6 +9,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "pastry",
     name: "Pastry",
     description:
       "A free, native macOS clipboard manager. Press ⇧⌘V for a strip of cards at the bottom of the screen, search your history, and paste into the app you were in.",

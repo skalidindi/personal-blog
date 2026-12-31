@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { BackNav } from "@/components/BackNav";
 import { SectionHeader } from "@/components/SectionHeader";
+import { trackLink } from "@/util/events";
 import { projects } from "@/util/projects";
 
 import { pageHead } from "../meta";
@@ -27,6 +28,7 @@ function Projects() {
             <h2>
               <a
                 href={project.href}
+                {...trackLink(`project/${project.id}/website`)}
                 rel="noopener noreferrer external"
                 target="_blank"
               >
@@ -42,6 +44,7 @@ function Projects() {
             <div className="section-links">
               <a
                 href={project.href}
+                {...trackLink(`project/${project.id}/website`)}
                 rel="noopener noreferrer external"
                 target="_blank"
               >
@@ -49,6 +52,7 @@ function Projects() {
               </a>
               <a
                 href={project.sourceHref}
+                {...trackLink(`project/${project.id}/source`)}
                 rel="noopener noreferrer external"
                 target="_blank"
               >

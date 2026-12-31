@@ -20,7 +20,8 @@
     "test:watch": "vitest",
     "typecheck": "node scripts/prepare.mjs && tsr generate && tsc --noEmit",
     "deploy": "pnpm build && cf deploy --prebuilt",
-    "prepare:site": "node scripts/prepare.mjs && node globe/build.mjs"
+    "prepare:site": "node scripts/prepare.mjs && node globe/build.mjs",
+    "analytics": "cf analytics-engine sql query --body \"SELECT blob1 AS category, blob2 AS target, blob3 AS action, SUM(_sample_interval) AS total FROM personal_site_events WHERE timestamp >= NOW() - INTERVAL '30' DAY GROUP BY blob1, blob2, blob3 ORDER BY total DESC\""
   },
   "dependencies": {
     "@icons-pack/react-simple-icons": "^13.16.0",

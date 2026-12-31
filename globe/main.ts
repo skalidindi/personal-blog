@@ -1,3 +1,4 @@
+import { track } from "../util/events";
 import {
   clamp,
   distance,
@@ -10,6 +11,12 @@ import {
 } from "./camera";
 import { createRenderer } from "./renderer";
 import { createTimeline, find } from "./timeline";
+
+if ("prerendering" in document && document.prerendering)
+  document.addEventListener("prerenderingchange", () => track("globe/open"), {
+    once: true,
+  });
+else track("globe/open");
 
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { stops, last, countryCodes, selectStop, centerRow } = createTimeline(

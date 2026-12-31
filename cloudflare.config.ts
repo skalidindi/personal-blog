@@ -12,6 +12,9 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      SITE_EVENTS: bindings.analyticsEngineDataset({
+        name: "personal_site_events",
+      }),
     },
   }),
 });

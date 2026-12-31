@@ -199,3 +199,14 @@ privileged workflow does not check out or execute PR code.
 ## License
 
 Distributed under the MIT License. See [LICENSE](LICENSE).
+
+## Interaction counts
+
+After deployment, run `pnpm analytics` while signed in to Cloudflare with Analytics read access.
+This queries the last 30 days of the Workers Analytics Engine dataset
+`personal_site_events`, created on the first write. Standard Web Analytics stays separate.
+
+Counts include direct globe loads, project website or source clicks, and homepage
+social or email clicks. They measure actions, not unique people or completed visits
+to external sites. The Worker stores only allowlisted labels. Blocked beacons can
+undercount and automated requests can overcount.

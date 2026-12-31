@@ -10,6 +10,7 @@ import {
   sources,
 } from "@/components/UserPortrait";
 import { WhereAmI } from "@/components/WhereAmI";
+import { trackLink } from "@/util/events";
 
 import { pageHead } from "../meta";
 
@@ -83,6 +84,7 @@ function Home() {
               rel="noopener noreferrer external"
               href="https://github.com/skalidindi"
               aria-label="GitHub"
+              {...trackLink("social/github")}
             >
               <SiGithub size={20} />
             </a>
@@ -91,6 +93,7 @@ function Home() {
               rel="noopener noreferrer external"
               href="https://www.linkedin.com/in/skalidin"
               aria-label="LinkedIn"
+              {...trackLink("social/linkedin")}
             >
               <LinkedInIcon width={19} height={19} />
             </a>
@@ -99,12 +102,14 @@ function Home() {
               rel="noopener noreferrer external"
               href="https://x.com/malfunkt1on"
               aria-label="X"
+              {...trackLink("social/x")}
             >
               <SiX size={17} />
             </a>
             <a
               href="mailto:skalidindi8@gmail.com?subject=Hello"
               aria-label="Email"
+              {...trackLink("social/email")}
             >
               <Mail size={21} />
             </a>
