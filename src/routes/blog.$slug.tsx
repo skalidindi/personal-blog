@@ -1,64 +1,33 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BackNav } from "@/components/BackNav";
 import { ShareButton } from "@/components/ShareButton";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TagList } from "@/components/TagList";
 import { formatDate } from "@/util/date";
-import { getPost, getPosts, getPublishedPosts } from "@/util/post";
 import { serializeJsonLd } from "@/util/seo";
 import { absoluteUrl, siteConfig } from "@/util/site";
 
-type PostPageProps = {
-  params: Promise<{ slug: string }>;
-};
+import { posts, articles } from "../content.gen";
+import { pageHead } from "../meta";
 
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return (await getPosts()).map(({ slug }) => ({ slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: PostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = await getPost(slug);
-  const canonicalPath = `/blog/${post.slug}`;
-  const image = post.socialImage ?? `${canonicalPath}/opengraph-image`;
-
-  return {
-    title: post.title,
-    description: post.description,
-    authors: [siteConfig.author],
-    keywords: post.tags,
-    alternates: { canonical: canonicalPath },
-    openGraph: {
-      type: "article",
-      url: canonicalPath,
-      siteName: siteConfig.name,
-      title: post.title,
-      description: post.description,
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt ?? post.publishedAt,
-      authors: [siteConfig.author.name],
-      tags: post.tags,
-      images: [{ url: image, alt: post.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [image],
-    },
-  };
-}
-
-export default async function PostPage({ params }: PostPageProps) {
-  const { slug } = await params;
-  const post = await getPost(slug);
-  const publishedPosts = await getPublishedPosts();
+export const Route = createFileRoute("/blog/$slug")({
+  component: PostPage,
+  loader: async ({ params }) => {
+    const post = posts.find((p) => p.slug === params.slug);
+    if (!post) throw notFound();
+    await articles[post.slug].preload?.();
+    return post;
+  },
+  head: ({ loaderData: post }) =>
+    post
+      ? pageHead("/blog/" + post.slug, post.title, post.description, post)
+      : {},
+});
+function PostPage() {
+  const post = Route.useLoaderData();
+  const publishedPosts = posts.filter((p) => !p.draft);
+  const Content = articles[post.slug];
   const postIndex = publishedPosts.findIndex(
     (candidate) => candidate.slug === post.slug,
   );
@@ -85,8 +54,6 @@ export default async function PostPage({ params }: PostPageProps) {
     image,
     keywords: post.tags.join(", "),
   };
-  const { Content } = post;
-
   return (
     <main className="journal reading">
       <script
@@ -129,7 +96,11 @@ export default async function PostPage({ params }: PostPageProps) {
           className="mt-20 grid grid-cols-2 gap-4 border-t border-gray-200 pt-8 dark:border-gray-800"
         >
           {olderPost ? (
-            <Link className="font-semibold" href={`/blog/${olderPost.slug}`}>
+            <Link
+              className="font-semibold"
+              to="/blog/$slug"
+              params={{ slug: olderPost.slug }}
+            >
               <span className="mb-1 block text-xs font-normal text-gray-500 uppercase">
                 Older
               </span>
@@ -141,7 +112,8 @@ export default async function PostPage({ params }: PostPageProps) {
           {newerPost && (
             <Link
               className="text-right font-semibold"
-              href={`/blog/${newerPost.slug}`}
+              to="/blog/$slug"
+              params={{ slug: newerPost.slug }}
             >
               <span className="mb-1 block text-xs font-normal text-gray-500 uppercase">
                 Newer

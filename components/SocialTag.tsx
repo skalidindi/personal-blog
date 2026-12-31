@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 export function SocialTag({
@@ -7,12 +7,10 @@ export function SocialTag({
   label,
   svgIcon,
 }: {
-  href: string;
+  href: "/blog" | "/projects" | `https://${string}`;
   title: string;
   label: string;
   svgIcon?: ReactNode;
-  iconSize?: number;
-  iconColor?: string;
 }) {
   const content = (
     <>
@@ -22,23 +20,21 @@ export function SocialTag({
   );
   const className = "inline-flex flex-row-reverse items-center gap-1";
 
-  if (href.startsWith("/")) {
+  if (href !== "/blog" && href !== "/projects")
     return (
-      <Link className={className} href={href} title={title}>
+      <a
+        href={href}
+        className={className}
+        rel="noopener noreferrer external"
+        target="_blank"
+        title={title}
+      >
         {content}
-      </Link>
+      </a>
     );
-  }
-
   return (
-    <a
-      className={className}
-      rel="noopener noreferrer external"
-      target="_blank"
-      href={href}
-      title={title}
-    >
+    <Link className={className} to={href} title={title}>
       {content}
-    </a>
+    </Link>
   );
 }

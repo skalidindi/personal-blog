@@ -420,6 +420,12 @@ void main(){
       0,
     );
     setResolution();
+    if (height <= 570 && width >= 500 && width > height) {
+      cx = width * 0.725;
+      cy = height * 0.4;
+      base = min(width * 0.19, height * 0.25);
+      return;
+    }
     const mobile = width <= height || width <= 800;
     cx = width * (mobile ? 0.5 : 0.68);
     cy = height * (mobile ? 0.358 : 0.424);

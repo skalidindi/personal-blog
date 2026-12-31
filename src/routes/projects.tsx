@@ -1,23 +1,21 @@
 import { SiGithub } from "@icons-pack/react-simple-icons";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
 
 import { BackNav } from "@/components/BackNav";
 import { SectionHeader } from "@/components/SectionHeader";
+import { trackLink } from "@/util/events";
 import { projects } from "@/util/projects";
 
+import { pageHead } from "../meta";
 const title = "Projects";
 const description = "Things I have built and published.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/projects" },
-  openGraph: { type: "website", url: "/projects", title, description },
-  twitter: { card: "summary_large_image", title, description },
-};
-
-export default function Projects() {
+export const Route = createFileRoute("/projects")({
+  component: Projects,
+  head: () => pageHead("/projects", title, description),
+});
+function Projects() {
   return (
     <main className="journal">
       <BackNav href="/" heading="Home" />
@@ -30,6 +28,7 @@ export default function Projects() {
             <h2>
               <a
                 href={project.href}
+                {...trackLink(`project/${project.id}/website`)}
                 rel="noopener noreferrer external"
                 target="_blank"
               >
@@ -45,6 +44,7 @@ export default function Projects() {
             <div className="section-links">
               <a
                 href={project.href}
+                {...trackLink(`project/${project.id}/website`)}
                 rel="noopener noreferrer external"
                 target="_blank"
               >
@@ -52,6 +52,7 @@ export default function Projects() {
               </a>
               <a
                 href={project.sourceHref}
+                {...trackLink(`project/${project.id}/source`)}
                 rel="noopener noreferrer external"
                 target="_blank"
               >

@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { renderWithRouter as render } from "../test/renderWithRouter";
 import { PostLink } from "./PostLink";
 
 describe("PostLink", () => {

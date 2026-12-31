@@ -39,8 +39,8 @@ describe("ShareButton", () => {
     });
   });
 
-  it("warns when the Web Share API is unavailable", async () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  it("copies the article link when the Web Share API is unavailable", async () => {
+    const user = userEvent.setup();
     Object.defineProperty(navigator, "share", {
       configurable: true,
       value: undefined,
@@ -54,14 +54,15 @@ describe("ShareButton", () => {
       />,
     );
 
-    await userEvent.click(
+    await user.click(
       screen.getByRole("button", {
         name: "Share Four ES2026 features worth using",
       }),
     );
 
-    expect(warn).toHaveBeenCalledWith(
-      "Web Share API is not supported in this browser.",
+    expect(await navigator.clipboard.readText()).toBe(
+      "https://santoshk.me/blog/es2026-features",
     );
+    expect(screen.getByRole("button", { name: "Link copied" })).toBeVisible();
   });
 });

@@ -1,12 +1,44 @@
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Mail } from "lucide-react";
 
 import { LinkedInIcon } from "@/components/LinkedInIcon";
 import { SocialTag } from "@/components/SocialTag";
-import { UserPortrait } from "@/components/UserPortrait";
+import {
+  UserPortrait,
+  portraitSizes,
+  sources,
+} from "@/components/UserPortrait";
 import { WhereAmI } from "@/components/WhereAmI";
+import { trackLink } from "@/util/events";
 
-export default function Home() {
+import { pageHead } from "../meta";
+
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () => {
+    const head = pageHead(
+      "/",
+      "Santosh Kalidindi",
+      "Software engineer on the Experimentation team at Netflix. Engineering notes, projects, and places I’ve been.",
+    );
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        {
+          rel: "preload",
+          as: "image",
+          type: "image/avif",
+          imageSrcSet: sources("avif"),
+          imageSizes: portraitSizes,
+          fetchPriority: "high" as const,
+        },
+      ],
+    };
+  },
+});
+function Home() {
   return (
     <main className="home">
       <article>
@@ -23,7 +55,7 @@ export default function Home() {
         </h1>
         <div className="intro">
           <p>
-            I’m a software engineer on the Experimentation team at{" "}
+            I’m a software engineer on the Experimentation team at{"\u00a0"}
             <strong>Netflix</strong>.
           </p>
           <p>Outside of work, I’m building ERP integration software.</p>
@@ -52,6 +84,7 @@ export default function Home() {
               rel="noopener noreferrer external"
               href="https://github.com/skalidindi"
               aria-label="GitHub"
+              {...trackLink("social/github")}
             >
               <SiGithub size={20} />
             </a>
@@ -60,6 +93,7 @@ export default function Home() {
               rel="noopener noreferrer external"
               href="https://www.linkedin.com/in/skalidin"
               aria-label="LinkedIn"
+              {...trackLink("social/linkedin")}
             >
               <LinkedInIcon width={19} height={19} />
             </a>
@@ -68,12 +102,14 @@ export default function Home() {
               rel="noopener noreferrer external"
               href="https://x.com/malfunkt1on"
               aria-label="X"
+              {...trackLink("social/x")}
             >
               <SiX size={17} />
             </a>
             <a
               href="mailto:skalidindi8@gmail.com?subject=Hello"
               aria-label="Email"
+              {...trackLink("social/email")}
             >
               <Mail size={21} />
             </a>

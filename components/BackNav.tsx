@@ -1,11 +1,17 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
-export function BackNav({ href, heading }: { href: string; heading: string }) {
+export function BackNav({
+  href,
+  heading,
+}: {
+  href: "/" | "/blog" | "/blog/tags";
+  heading: string;
+}) {
   return (
     <nav aria-label={`Back to ${heading}`}>
       <Link
         className="group inline-flex items-center gap-2 rounded-sm transition-colors hover:text-blue-600 active:scale-95 dark:hover:text-blue-400"
-        href={href}
+        to={href}
       >
         <svg
           aria-hidden="true"

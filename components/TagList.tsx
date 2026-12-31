@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
-import { tagSlug } from "@/util/post";
+import { tagSlug } from "@/util/tag";
 
 export function TagList({ tags }: { tags: string[] }) {
   if (tags.length === 0) {
@@ -11,7 +11,9 @@ export function TagList({ tags }: { tags: string[] }) {
     <ul aria-label="Tags" className="labels">
       {tags.map((tag) => (
         <li key={tag}>
-          <Link href={`/blog/tags/${tagSlug(tag)}`}>{tag}</Link>
+          <Link to="/blog/tags/$tag" params={{ tag: tagSlug(tag) }}>
+            {tag}
+          </Link>
         </li>
       ))}
     </ul>

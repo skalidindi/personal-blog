@@ -1,24 +1,19 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { BackNav } from "@/components/BackNav";
 import { SectionHeader } from "@/components/SectionHeader";
-import { getTags } from "@/util/post";
 
+import { pageHead } from "../meta";
 const title = "Topics";
 const description = "Browse engineering notes by topic.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/blog/tags" },
-  openGraph: { type: "website", url: "/blog/tags", title, description },
-  twitter: { card: "summary_large_image", title, description },
-};
+import { tags } from "../content.gen";
 
-export default async function TagsPage() {
-  const tags = await getTags();
-
+export const Route = createFileRoute("/blog/tags/")({
+  component: TagsPage,
+  head: () => pageHead("/blog/tags", title, description),
+});
+function TagsPage() {
   return (
     <main className="journal">
       <BackNav href="/blog" heading="Engineering notes" />
@@ -30,7 +25,8 @@ export default async function TagsPage() {
           <li key={tag.slug}>
             <Link
               className="flex items-center justify-between border-b border-gray-200 py-4 font-semibold dark:border-gray-800"
-              href={`/blog/tags/${tag.slug}`}
+              to="/blog/tags/$tag"
+              params={{ tag: tag.slug }}
             >
               <span>{tag.name}</span>
               <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
