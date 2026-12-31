@@ -1,11 +1,7 @@
-import {
-  createRootRoute,
-  HeadContent,
-  Link,
-  Scripts,
-} from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { NotFound } from "@/components/NotFound";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 import { monitorErrors, reportError } from "../monitoring";
@@ -34,12 +30,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: Document,
   onCatch: reportError,
-  notFoundComponent: () => (
-    <main className="journal">
-      <h1 className="mb-5 text-4xl font-bold">Page not found</h1>
-      <Link to="/">Return home</Link>
-    </main>
-  ),
+  notFoundComponent: NotFound,
   errorComponent: () => (
     <main className="journal">
       <h1 className="mb-5 text-4xl font-bold">This page couldn’t load</h1>

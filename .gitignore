@@ -58,3 +58,4 @@ next-env.d.ts
 /public/sitemap.xml
 /public/rss.xml
 /src/pages.gen.json
+/lighthouse-reports/
