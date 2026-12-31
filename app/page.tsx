@@ -1,67 +1,73 @@
 import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
-import { FolderGit2, Mail, Rss } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 import { LinkedInIcon } from "@/components/LinkedInIcon";
 import { SocialTag } from "@/components/SocialTag";
 import { UserPortrait } from "@/components/UserPortrait";
+import { WhereAmI } from "@/components/WhereAmI";
 
 export default function Home() {
-  const links = [
-    {
-      href: "https://www.linkedin.com/in/skalidin",
-      title: "Linkedin: skalidin",
-      label: "skalidin",
-      svgIcon: <LinkedInIcon />,
-    },
-    {
-      href: "https://github.com/skalidindi",
-      title: "GitHub: skalidindi",
-      label: "skalidindi",
-      svgIcon: <SiGithub size={16} />,
-    },
-    {
-      href: "https://x.com/malfunkt1on",
-      title: "X: malfunkt1on",
-      label: "malfunkt1on",
-      svgIcon: <SiX size={14} />,
-    },
-    {
-      href: "mailto:skalidindi8@gmail.com?subject=Hello",
-      title: "Email: skalidindi8@gmail.com",
-      label: "Email",
-      svgIcon: <Mail size={16} />,
-    },
-    {
-      href: "/blog",
-      title: "Blog",
-      label: "Blog",
-      svgIcon: <Rss size={16} />,
-    },
-    {
-      href: "/projects",
-      title: "Projects",
-      label: "Projects",
-      svgIcon: <FolderGit2 size={16} />,
-    },
-  ];
-
   return (
-    <main className="grid min-h-dvh place-items-center p-8">
-      <section className="relative z-10 flex flex-col gap-4">
+    <main className="home">
+      <article>
         <UserPortrait />
-        <ul className="flex flex-row flex-wrap gap-2">
-          {links.map((link) => (
-            <li key={link.href}>
-              <SocialTag
-                href={link.href}
-                title={link.title}
-                label={link.label}
-                svgIcon={link.svgIcon ?? null}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
+        <h1>
+          Hey, I’m{" "}
+          <span>
+            Santosh
+            <svg aria-hidden="true" viewBox="0 0 300 22" fill="currentColor">
+              <path d="M2 17Q110 -6 290 7Q306 10 292 13Q155 6 6 21Q-1 22 2 17Z" />
+            </svg>
+          </span>
+          <span className="sr-only"> Kalidindi</span>.
+        </h1>
+        <div className="intro">
+          <p>
+            I’m a software engineer on the Experimentation team at{" "}
+            <strong>Netflix</strong>.
+          </p>
+          <p>Outside of work, I’m building ERP integration software.</p>
+          <p>
+            I’ll cross time zones for a good meal. <br />
+            Especially if it’s spicy. 🌶️
+          </p>
+        </div>
+        <nav aria-label="Explore">
+          <SocialTag
+            href="/projects"
+            title="Projects"
+            label="Projects"
+            svgIcon={<ArrowUpRight size={17} />}
+          />
+          <SocialTag
+            href="/blog"
+            title="Blog"
+            label="Blog"
+            svgIcon={<ArrowUpRight size={17} />}
+          />
+          <WhereAmI />
+          <div className="socials">
+            <a href="https://github.com/skalidindi" aria-label="GitHub">
+              <SiGithub size={20} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/skalidin"
+              aria-label="LinkedIn"
+            >
+              <LinkedInIcon width={19} height={19} />
+            </a>
+            <a href="https://x.com/malfunkt1on" aria-label="X">
+              <SiX size={17} />
+            </a>
+            <a
+              href="mailto:skalidindi8@gmail.com?subject=Hello"
+              aria-label="Email"
+            >
+              <Mail size={21} />
+            </a>
+          </div>
+        </nav>
+      </article>
     </main>
   );
 }

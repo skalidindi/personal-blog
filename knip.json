@@ -1,6 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
-  "entry": ["posts/**/*.mdx", "mdx-components.tsx", "cloudflare.config.ts"],
+  "entry": [
+    "posts/**/*.mdx",
+    "mdx-components.tsx",
+    "cloudflare.config.ts",
+    "globe/main.ts"
+  ],
   "lefthook": {
     "config": ["lefthook.yml"]
   },

@@ -1,6 +1,9 @@
+import { SiGithub } from "@icons-pack/react-simple-icons";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 
 import { BackNav } from "@/components/BackNav";
+import { SectionHeader } from "@/components/SectionHeader";
 import { projects } from "@/util/projects";
 
 const title = "Projects";
@@ -16,25 +19,16 @@ export const metadata: Metadata = {
 
 export default function Projects() {
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-6xl px-5 py-8 pb-16 lg:px-8">
+    <main className="journal">
       <BackNav href="/" heading="Home" />
-      <header className="my-16 max-w-3xl">
-        <h1 className="text-5xl leading-none font-bold tracking-[-0.055em] sm:text-7xl">
-          Projects
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
-          {description}
-        </p>
-      </header>
+      <SectionHeader title="Projects" sketch="projects">
+        <p>Little tools I’ve built for myself and shared.</p>
+      </SectionHeader>
       <section aria-label="Projects" className="grid gap-4">
         {projects.map((project) => (
-          <article
-            key={project.name}
-            className="rounded-xl border border-gray-200 p-6 dark:border-gray-800"
-          >
-            <h2 className="text-2xl font-bold tracking-tight">
+          <article key={project.name} className="entry">
+            <h2>
               <a
-                className="hover:text-blue-600 dark:hover:text-blue-400"
                 href={project.href}
                 rel="noopener noreferrer external"
                 target="_blank"
@@ -42,37 +36,28 @@ export default function Projects() {
                 {project.name}
               </a>
             </h2>
-            <p className="mt-2 leading-7 text-gray-600 dark:text-gray-300">
-              {project.description}
-            </p>
-            <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
+            <p>{project.description}</p>
+            <ul aria-label="Technologies" className="labels">
               {project.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-200"
-                >
-                  {tag}
-                </li>
+                <li key={tag}>{tag}</li>
               ))}
             </ul>
-            <p className="mt-4 flex gap-4 font-semibold">
+            <div className="section-links">
               <a
-                className="underline underline-offset-4 hover:text-blue-600 dark:hover:text-blue-400"
                 href={project.href}
                 rel="noopener noreferrer external"
                 target="_blank"
               >
-                Website
+                Website <ArrowUpRight aria-hidden="true" size={17} />
               </a>
               <a
-                className="underline underline-offset-4 hover:text-blue-600 dark:hover:text-blue-400"
                 href={project.sourceHref}
                 rel="noopener noreferrer external"
                 target="_blank"
               >
-                Source
+                <SiGithub aria-hidden="true" size={16} /> Source
               </a>
-            </p>
+            </div>
           </article>
         ))}
       </section>

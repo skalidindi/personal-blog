@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackNav } from "@/components/BackNav";
+import { SectionHeader } from "@/components/SectionHeader";
 import { getTags } from "@/util/post";
 
 const title = "Topics";
@@ -19,16 +20,11 @@ export default async function TagsPage() {
   const tags = await getTags();
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-6xl px-5 py-8 pb-16 lg:px-8">
+    <main className="journal">
       <BackNav href="/blog" heading="Engineering notes" />
-      <header className="my-16 max-w-3xl">
-        <h1 className="text-5xl leading-none font-bold tracking-[-0.055em] sm:text-7xl">
-          Topics
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
-          Browse notes by language, platform, or engineering concern.
-        </p>
-      </header>
+      <SectionHeader title="Topics">
+        <p>Browse engineering notes by topic.</p>
+      </SectionHeader>
       <ul className="grid gap-3">
         {tags.map((tag) => (
           <li key={tag.slug}>

@@ -8,15 +8,10 @@ export function TagList({ tags }: { tags: string[] }) {
   }
 
   return (
-    <ul aria-label="Tags" className="mt-4 flex flex-wrap gap-2">
+    <ul aria-label="Tags" className="labels">
       {tags.map((tag) => (
         <li key={tag}>
-          <Link
-            className="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700 hover:bg-blue-100 hover:text-blue-800 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-blue-950 dark:hover:text-blue-200"
-            href={`/blog/tags/${tagSlug(tag)}`}
-          >
-            {tag}
-          </Link>
+          <Link href={`/blog/tags/${tagSlug(tag)}`}>{tag}</Link>
         </li>
       ))}
     </ul>

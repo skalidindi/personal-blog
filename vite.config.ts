@@ -43,6 +43,7 @@ export default defineConfig({
   plugins: [
     {
       ...mdxPlugin,
+      enforce: "pre",
       // MDX's transform strips queries; let Vite handle raw source imports.
       transform: {
         filter: { id: { exclude: /\?raw(?:&|$)/ } },

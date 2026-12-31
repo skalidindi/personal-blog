@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./home.css";
+@import "./journal.css";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "globe": "node globe/build.mjs",
+    "build": "node globe/build.mjs && vite build",
     "check": "pnpm lint && pnpm fmt:check && pnpm typecheck && pnpm test && pnpm knip",
     "check:all": "pnpm check && pnpm test:e2e",
-    "dev": "vite dev --port 3000",
+    "dev": "node globe/build.mjs && vite dev --port 3000",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -18,7 +19,7 @@
     "test:e2e": "playwright test",
     "test:watch": "vitest",
     "typecheck": "vinext typegen && tsc --noEmit",
-    "deploy": "vinext-cloudflare deploy"
+    "deploy": "node globe/build.mjs && vinext-cloudflare deploy"
   },
   "dependencies": {
     "@icons-pack/react-simple-icons": "^13.16.0",

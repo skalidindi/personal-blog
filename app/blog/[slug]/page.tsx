@@ -88,30 +88,23 @@ export default async function PostPage({ params }: PostPageProps) {
   const { Content } = post;
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-6xl px-5 py-8 pb-16 lg:px-8">
+    <main className="journal reading">
       <script
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         type="application/ld+json"
       />
       <BackNav href="/blog" heading="Engineering notes" />
-      <header className="my-16 grid max-w-3xl gap-5">
+      <header className="reading-header grid max-w-3xl gap-4">
         <div>
-          <p className="mb-3 text-xs font-bold tracking-[0.13em] text-blue-600 uppercase dark:text-blue-400">
-            Engineering note
-          </p>
-          <h1 className="text-5xl leading-none font-bold tracking-[-0.055em] sm:text-7xl">
-            {post.title}
-          </h1>
-          <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
-            {post.description}
-          </p>
+          <h1>{post.title}</h1>
+          <p className="reading-summary">{post.description}</p>
         </div>
         <ShareButton
           path={post.slug}
           text={post.description}
           title={post.title}
         />
-        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <div className="byline">
           <span>By {siteConfig.author.name}</span>
           <span aria-hidden="true">·</span>
           <time dateTime={post.publishedAt}>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { BackNav } from "@/components/BackNav";
 import { PostLink } from "@/components/PostLink";
+import { SectionHeader } from "@/components/SectionHeader";
 import { getPublishedPosts, getTags, tagSlug } from "@/util/post";
 
 type TagPageProps = {
@@ -49,20 +50,14 @@ export default async function TagPage({ params }: TagPageProps) {
   );
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-6xl px-5 py-8 pb-16 lg:px-8">
+    <main className="journal">
       <BackNav href="/blog/tags" heading="Topics" />
-      <header className="my-16 max-w-3xl">
-        <p className="mb-3 text-xs font-bold tracking-[0.13em] text-blue-600 uppercase dark:text-blue-400">
-          Topic
-        </p>
-        <h1 className="text-5xl leading-none font-bold tracking-[-0.055em] sm:text-7xl">
-          {tag.name}
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
+      <SectionHeader title={tag.name}>
+        <p>
           {tag.count}{" "}
           {tag.count === 1 ? "engineering note" : "engineering notes"}
         </p>
-      </header>
+      </SectionHeader>
       <section aria-label={`${tag.name} posts`} className="grid gap-4">
         {posts.map((post) => (
           <PostLink key={post.slug} post={post} />

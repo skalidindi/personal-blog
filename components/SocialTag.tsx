@@ -20,8 +20,7 @@ export function SocialTag({
       <span>{label}</span>
     </>
   );
-  const className =
-    "inline-flex items-center rounded-lg border px-1 py-0.5 text-md border-foreground text-foreground gap-1";
+  const className = "inline-flex flex-row-reverse items-center gap-1";
 
   if (href.startsWith("/")) {
     return (

@@ -1,8 +1,10 @@
+import { ArrowUpRight, Rss } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackNav } from "@/components/BackNav";
 import { PostLink } from "@/components/PostLink";
+import { SectionHeader } from "@/components/SectionHeader";
 import { getPosts } from "@/util/post";
 
 const title = "Engineering notes";
@@ -21,22 +23,20 @@ export default async function BlogsList() {
   const posts = await getPosts();
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-6xl px-5 py-8 pb-16 lg:px-8">
+    <main className="journal">
       <BackNav href="/" heading="Home" />
-      <header className="my-16 max-w-3xl">
-        <h1 className="text-5xl leading-none font-bold tracking-[-0.055em] sm:text-7xl">
-          Engineering notes
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
-          Practical details from building and operating software.
-        </p>
-        <Link
-          className="mt-6 inline-block font-semibold underline underline-offset-4 hover:text-blue-600 dark:hover:text-blue-400"
-          href="/blog/tags"
-        >
-          Browse by topic
-        </Link>
-      </header>
+      <SectionHeader prefix="Engineering" title="notes" sketch="notes">
+        <p>Things I’ve learned building software.</p>
+        <div className="section-links">
+          <Link href="/blog/tags">
+            Browse by topic <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          {/* oxlint-disable-next-line next/no-html-link-for-pages -- RSS is a document outside the page router. */}
+          <a href="/rss.xml">
+            <Rss aria-hidden="true" size={15} /> RSS
+          </a>
+        </div>
+      </SectionHeader>
       <section aria-label="Posts" className="grid gap-4">
         {posts.map((post) => (
           <PostLink key={post.slug} post={post} />

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where I’ve been · Santosh Kalidindi</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #f6f7ff;
+        background: radial-gradient(
+          ellipse at 68% 47%,
+          #17264f 0%,
+          #0d142b 45%,
+          #080c19 83%
+        );
+        font:
+          16px "Helvetica Neue",
+          Arial,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        position: relative;
+        height: 100svh;
+        min-height: 570px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      a,
+      button,
+      select {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button,
+      select {
+        background: none;
+        border: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0;
+      }
+      button:hover,
+      a:hover,
+      select:hover {
+        color: #ffc29c;
+      }
+      :focus-visible {
+        outline: 2px solid #a3b7ff;
+        outline-offset: 2px;
+      }
+      header,
+      footer {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+      }
+      header {
+        top: 4.7%;
+        font-size: 15px;
+        color: #d6dcf2;
+      }
+      header a,
+      header button,
+      footer button,
+      select {
+        pointer-events: auto;
+      }
+      header a {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header svg,
+      .controls svg,
+      aside svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #home {
+        font-size: 14px;
+        color: #c2d0f7;
+      }
+      #home:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: #ff9769;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #ff9769;
+      }
+      #sea,
+      #land {
+        pointer-events: none;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      main::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, #080c19 0%, #080c19f5 33%, transparent 49%),
+          linear-gradient(
+            0deg,
+            #080c19 0%,
+            #080c19bd 20%,
+            transparent 33%,
+            transparent 84%,
+            #080c19ba
+          );
+        z-index: -1;
+      }
+      section {
+        position: absolute;
+        top: 13%;
+        bottom: 15%;
+        left: 5%;
+        width: 35%;
+        display: flex;
+        flex-direction: column;
+      }
+      h1 {
+        font-size: clamp(34px, 4.25vw, 78px);
+        letter-spacing: -0.06em;
+        line-height: 1.07;
+        margin: 0 0 13px;
+      }
+      p {
+        margin: 0;
+        color: #bac9eb;
+      }
+      #stats {
+        font-size: clamp(13px, 1.14vw, 18px);
+        line-height: 1.5;
+        max-width: 32em;
+      }
+      nav {
+        position: relative;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #415479 transparent;
+        margin-top: clamp(16px, 3vh, 40px);
+        padding: 3px 9px 20px 2px;
+      }
+      .group {
+        position: relative;
+      }
+      .group:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 96px;
+        border-left: 1px solid #334873;
+      }
+      .group:first-child:before {
+        top: 23px;
+      }
+      .group:last-child:before {
+        bottom: 23px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+      }
+      .trip {
+        display: grid;
+        grid-template-columns: 79px 10px auto;
+        column-gap: 12px;
+        text-align: left;
+        flex: 1;
+        justify-content: start;
+        min-height: 46px;
+        font-size: clamp(16px, 1.34vw, 22px);
+        letter-spacing: -0.025em;
+        color: #ccd7f2;
+      }
+      .trip i {
+        justify-self: center;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #8396c0;
+        box-shadow: 0 0 0 5px #0b1123;
+        z-index: 1;
+      }
+      .trip small {
+        font:
+          13px ui-monospace,
+          monospace;
+        color: #aabbe0;
+        letter-spacing: 0;
+      }
+      .current .trip {
+        font-weight: 600;
+        color: white;
+      }
+      .current .trip small,
+      .children button[aria-current="true"] {
+        color: #ffb28b;
+      }
+      .current .trip i {
+        background: #ff9464;
+        box-shadow:
+          0 0 0 5px #573532,
+          0 0 18px #ff9263;
+      }
+      .toggle {
+        min-width: 47px;
+        height: 40px;
+        color: #aab9de;
+        font-size: 14px;
+      }
+      .toggle::after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-right: 1px solid;
+        border-bottom: 1px solid;
+        transform: rotate(45deg) translateY(-2px);
+      }
+      .toggle[aria-expanded="true"]::after {
+        transform: rotate(225deg);
+      }
+      .children {
+        padding: 0 0 10px 113px;
+      }
+      .children button {
+        display: block;
+        color: #adbcde;
+        text-align: left;
+        padding: 7px 0;
+        font-size: 15px;
+      }
+      .children button:hover {
+        color: white;
+      }
+      aside {
+        position: absolute;
+        bottom: 12.5%;
+        left: 42%;
+        right: 5%;
+        text-align: center;
+        pointer-events: none;
+      }
+      #place {
+        font-size: clamp(23px, 2vw, 38px);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        text-shadow: 0 1px 7px #080c19;
+      }
+      #context {
+        color: #c7d3ee;
+        margin-top: 5px;
+        font-size: 14px;
+      }
+      footer {
+        bottom: 4%;
+        color: #c7d3ee;
+        font-size: 14px;
+      }
+      .controls,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .controls button,
+      .tools button,
+      select {
+        height: 42px;
+        min-width: 36px;
+      }
+      #play {
+        border-radius: 24px;
+        background: #ffb58f;
+        color: #1a1c34;
+        font-weight: 600;
+        padding: 0 18px;
+      }
+      #play:hover {
+        background: #ffccac;
+      }
+      #play:before {
+        content: "";
+        width: 0;
+        height: 0;
+        border: 5px solid transparent;
+        border-left: 8px solid currentColor;
+        border-right: none;
+      }
+      #play.running:before {
+        border: 0;
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+        border-radius: 1px;
+      }
+      .trip:hover small,
+      .trip:hover {
+        color: #fff;
+      }
+      .trip:hover i {
+        background: #ffe1bc;
+      }
+      .toggle:hover,
+      .children button:hover {
+        color: #ffbe97;
+      }
+      nav {
+        mask-image: linear-gradient(
+          transparent,
+          black 12px,
+          black calc(100% - 17px),
+          transparent
+        );
+      }
+      .controls button:active,
+      .tools button:active {
+        transform: scale(0.95);
+      }
+      #speed {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .trip,
+        .trip small,
+        .toggle,
+        .children button,
+        #play {
+          transition:
+            color 0.16s,
+            background-color 0.16s;
+        }
+        .toggle:after {
+          transition: transform 0.2s;
+        }
+      }
+      .tools {
+        border: 1px solid #99b1ff4d;
+        border-radius: 26px;
+        background: #0d1731cc;
+        padding: 0 7px;
+        gap: 0;
+        font-size: 21px;
+      }
+      select {
+        padding: 0 4px;
+      }
+      option {
+        background: #142144;
+      }
+      footer p {
+        font-size: 13px;
+        text-align: center;
+      }
+      @media (max-aspect-ratio: 1/1), (max-width: 800px) {
+        main {
+          min-height: 640px;
+        }
+        main::after {
+          background: linear-gradient(
+            #080c19ef 0%,
+            #080c19cf 14%,
+            transparent 29%,
+            transparent 46%,
+            #080c19dc 55%,
+            #080c19 66%
+          );
+        }
+        header {
+          top: 16px;
+          font-size: clamp(11px, 3.2vw, 14px);
+        }
+        #home {
+          font-size: 12px;
+          gap: 5px;
+        }
+        section {
+          inset: 0;
+          width: 100%;
+          display: block;
+          pointer-events: none;
+          text-align: center;
+          padding-top: max(46px, 6.5svh);
+        }
+        h1 {
+          font-size: clamp(30px, 8vw, 48px);
+          margin-bottom: 6px;
+        }
+        #stats {
+          max-width: none;
+          padding: 0 5px;
+          font-size: clamp(11px, 2.85vw, 15px);
+        }
+        aside {
+          top: 54%;
+          left: 0;
+          right: 0;
+          bottom: auto;
+        }
+        #place {
+          font-size: clamp(18px, 5.2vw, 22px);
+        }
+        #context {
+          font-size: 13px;
+          margin-top: 4px;
+        }
+        nav {
+          position: absolute;
+          top: 63%;
+          bottom: 11%;
+          width: 100%;
+          margin: 0;
+          padding: 0 6%;
+          pointer-events: auto;
+          text-align: left;
+        }
+        .trip {
+          min-height: 41px;
+        }
+        .children {
+          padding-bottom: 4px;
+        }
+        footer {
+          bottom: 2%;
+        }
+        footer p {
+          display: none;
+        }
+        .controls {
+          gap: 2px;
+        }
+        .controls button,
+        .tools button,
+        select {
+          min-width: 30px;
+          height: 38px;
+        }
+        #play {
+          padding: 0 12px;
+        }
+        .tools {
+          padding: 0 3px;
+        }
+        select {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 365px) {
+        #home {
+          font-size: 10px;
+        }
+        .controls {
+          gap: 0;
+        }
+        .tools button,
+        .controls button {
+          min-width: 26px;
+        }
+        .trip {
+          grid-template-columns: 75px 10px auto;
+          column-gap: 8px;
+          font-size: 14px;
+        }
+        .group:before {
+          left: 88px;
+        }
+        .children {
+          padding-left: 101px;
+        }
+        #stats {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas id="sea" aria-hidden="true"></canvas
+      ><canvas id="land" aria-hidden="true"></canvas
+      ><canvas
+        id="globe"
+        tabindex="0"
+        aria-label="Travel globe. Rotate with arrow keys, zoom with plus and minus, press Home for the SF Bay Area."
+      ></canvas>
+      <header>
+        <a href="/"
+          ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
+          >Santosh Kalidindi</a
+        ><button id="home">SF Bay Area · <time></time></button>
+      </header>
+      <section>
+        <h1>Where I’ve been</h1>
+        <p id="stats"></p>
+        <nav id="timeline" aria-label="Trips, newest first"></nav>
+      </section>
+      <aside>
+        <div id="place" aria-live="polite"></div>
+        <p id="context"></p>
+      </aside>
+      <footer>
+        <div class="controls">
+          <button id="prev" aria-label="Previous stop">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button id="play">Play trips</button>
+          <button id="next" aria-label="Next stop">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <select id="speed" aria-label="Playback speed">
+            <option value=".5">0.5×</option>
+            <option selected value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+        <p>Drag to spin · Routes are illustrative</p>
+        <div class="tools">
+          <button id="motion" aria-label="Pause animation">Ⅱ</button>
+          <button id="minus" aria-label="Zoom out">−</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+      </footer>
+    </main>
+    <script>
+      /* bundle */
+    </script>
+  </body>
+</html>
