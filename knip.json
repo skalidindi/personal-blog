@@ -3,8 +3,10 @@
   "entry": [
     "posts/**/*.mdx",
     "mdx-components.tsx",
-    "cloudflare.config.ts",
-    "globe/main.ts"
+    "globe/main.ts",
+    "src/routes/*.tsx",
+    "util/post.ts",
+    "util/rss.ts"
   ],
   "lefthook": {
     "config": ["lefthook.yml"]

@@ -178,23 +178,67 @@ test("a reader can navigate and copy code from a post", async ({
 test("the homepage, blog, and post fit a mobile viewport without horizontal overflow", async ({
   page,
 }) => {
-  await page.setViewportSize({ height: 844, width: 390 });
-
-  for (const path of ["/", "/blog", postPath]) {
+  for (const path of [
+    "/",
+    "/blog",
+    "/projects",
+    postPath,
+    "/blog/tags/javascript",
+    "/where.html",
+  ]) {
     await page.goto(path);
-    const widths = await page.evaluate(() => ({
-      document: document.documentElement.scrollWidth,
-      viewport: document.documentElement.clientWidth,
-    }));
-
-    expect(widths.document).toBeLessThanOrEqual(widths.viewport);
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+      [390, 844],
+      [768, 1024],
+      [1024, 768],
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        )
+        .toBe(true);
+      if (path === "/")
+        await expect
+          .poll(() =>
+            page
+              .locator(".postcard img")
+              .evaluate((img: HTMLImageElement) => img.naturalWidth),
+          )
+          .toBeGreaterThan(0);
+      if (path === "/where.html")
+        await expect(page.locator("#play")).toBeInViewport({ ratio: 1 });
+    }
   }
+});
+
+test("internal navigation preserves the document, theme and back history", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^(Dark|Light)$/ }).click();
+  const time = await page.evaluate(() => performance.timeOrigin);
+  await page.getByRole("link", { name: "Blog", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Engineering notes" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: postTitle }).click();
+  await expect(page.getByRole("heading", { name: postTitle })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/blog$/);
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(time);
+  await expect(page.getByRole("button", { name: "Light" })).toBeVisible();
 });
 
 test("the homepage, blog, and post pass accessibility scans", async ({
   page,
 }) => {
-  for (const path of ["/", "/blog", postPath]) {
+  for (const path of ["/", "/blog", "/projects", postPath]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
 

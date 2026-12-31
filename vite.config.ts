@@ -1,66 +1,31 @@
+import { readFileSync } from "node:fs";
+
 import { cloudflare } from "@cloudflare/vite-plugin";
-import mdx from "@mdx-js/rollup";
-import rehypeShiki from "@shikijs/rehype";
-import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adapter";
-import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeSlug from "rehype-slug";
-import remarkGfm from "remark-gfm";
-import vinext from "vinext";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const mdxPlugin = mdx({
-  providerImportSource: "@/mdx-components",
-  remarkPlugins: [remarkGfm],
-  rehypePlugins: [
-    rehypeSlug,
-    [rehypeAutolinkHeadings, { behavior: "wrap" }],
-    [
-      rehypeShiki,
-      {
-        fallbackLanguage: "text",
-        langs: [
-          "bash",
-          "css",
-          "html",
-          "javascript",
-          "json",
-          "markdown",
-          "text",
-          "tsx",
-          "typescript",
-        ],
-        themes: {
-          light: "github-light-high-contrast",
-          dark: "github-dark",
-        },
-      },
-    ],
-  ],
-});
-
+import { mdxPlugin } from "./scripts/mdx.ts";
 export default defineConfig({
+  resolve: { alias: { "@": process.cwd() } },
+  define: {
+    "import.meta.env.SITE_URL": JSON.stringify(
+      process.env.SITE_URL || "https://www.santoshk.me",
+    ),
+  },
   plugins: [
-    {
-      ...mdxPlugin,
-      enforce: "pre",
-      // MDX's transform strips queries; let Vite handle raw source imports.
-      transform: {
-        filter: { id: { exclude: /\?raw(?:&|$)/ } },
-        handler: mdxPlugin.transform,
-      },
-    },
-    vinext({
-      react: { compiler: true },
-      cache: { cdn: staticAssetsAdapter() },
-      prerender: { routes: "*" },
-      images: { optimizer: imagesOptimizer() },
-    }),
-    cloudflare({
-      viteEnvironment: {
-        name: "rsc",
-        childEnvironments: ["ssr"],
+    mdxPlugin,
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    tanstackStart({
+      pages: JSON.parse(readFileSync("src/pages.gen.json", "utf8")),
+      prerender: {
+        enabled: true,
+        crawlLinks: false,
+        autoSubfolderIndex: false,
+        autoStaticPathsDiscovery: false,
+        concurrency: 3,
       },
     }),
+    react(),
   ],
 });

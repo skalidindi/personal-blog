@@ -1,37 +1,32 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Rss } from "lucide-react";
-import type { Metadata } from "next";
-import Link from "next/link";
 
 import { BackNav } from "@/components/BackNav";
 import { PostLink } from "@/components/PostLink";
 import { SectionHeader } from "@/components/SectionHeader";
-import { getPosts } from "@/util/post";
 
+import { pageHead } from "../meta";
 const title = "Engineering notes";
 const description =
   "Notes on JavaScript, web platforms, and reliable software engineering.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/blog" },
-  openGraph: { type: "website", url: "/blog", title, description },
-  twitter: { card: "summary_large_image", title, description },
-};
+import { posts } from "../content.gen";
 
-export default async function BlogsList() {
-  const posts = await getPosts();
-
+export const Route = createFileRoute("/blog/")({
+  component: BlogsList,
+  head: () => pageHead("/blog", title, description),
+});
+function BlogsList() {
   return (
     <main className="journal">
       <BackNav href="/" heading="Home" />
       <SectionHeader prefix="Engineering" title="notes" sketch="notes">
         <p>Things I’ve learned building software.</p>
         <div className="section-links">
-          <Link href="/blog/tags">
+          <Link to="/blog/tags">
             Browse by topic <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-          {/* oxlint-disable-next-line next/no-html-link-for-pages -- RSS is a document outside the page router. */}
+
           <a href="/rss.xml">
             <Rss aria-hidden="true" size={15} /> RSS
           </a>

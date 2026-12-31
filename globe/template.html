@@ -387,7 +387,7 @@
       }
       @media (max-aspect-ratio: 1/1), (max-width: 800px) {
         main {
-          min-height: 640px;
+          min-height: 480px;
         }
         main::after {
           background: linear-gradient(
@@ -479,6 +479,18 @@
         }
       }
       @media (max-width: 365px) {
+        footer {
+          left: 3%;
+          right: 3%;
+        }
+        #play {
+          font-size: 13px;
+          white-space: nowrap;
+          padding-inline: 9px;
+        }
+        select {
+          max-width: 48px;
+        }
         #home {
           font-size: 10px;
         }
@@ -502,6 +514,130 @@
         }
         #stats {
           font-size: 10px;
+        }
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+      ::view-transition-new(root),
+      ::view-transition-old(root) {
+        animation-duration: 150ms;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-new(*),
+        ::view-transition-old(*) {
+          animation: none !important;
+        }
+      }
+      @media (max-height: 640px) and (max-width: 499px) {
+        header {
+          top: 10px;
+        }
+        section {
+          padding-top: 34px;
+        }
+        h1 {
+          font-size: 26px;
+          margin-bottom: 3px;
+        }
+        #stats {
+          font-size: 10px;
+        }
+        nav {
+          top: 64%;
+          bottom: 12%;
+        }
+        footer {
+          bottom: 1.5%;
+        }
+      }
+      @media (max-height: 570px) and (min-width: 500px) and (orientation: landscape) {
+        main {
+          min-height: 300px;
+        }
+        header {
+          top: 10px;
+          font-size: 12px;
+        }
+        section {
+          display: flex;
+          position: absolute;
+          inset: 13% auto 17% 4%;
+          width: 42%;
+          text-align: left;
+          padding: 0;
+        }
+        h1 {
+          font-size: clamp(21px, 3.8vw, 34px);
+          margin-bottom: 5px;
+        }
+        #stats {
+          font-size: clamp(10px, 1.4vw, 13px);
+          padding: 0;
+        }
+        nav {
+          position: relative;
+          inset: auto;
+          padding: 0 2px;
+          margin-top: 8px;
+          pointer-events: auto;
+        }
+        .trip {
+          min-height: 35px;
+          grid-template-columns: 60px 8px auto;
+          column-gap: 6px;
+          font-size: 13px;
+        }
+        .trip small {
+          font-size: 10px;
+        }
+        .group:before {
+          left: 71px;
+        }
+        .children {
+          padding-left: 80px;
+        }
+        .children button {
+          font-size: 12px;
+        }
+        .toggle {
+          width: 32px;
+          font-size: 11px;
+        }
+        main::after {
+          background: linear-gradient(
+            90deg,
+            #080c19 0%,
+            #080c19eb 39%,
+            transparent 55%
+          );
+        }
+        aside {
+          top: 70%;
+          left: 46%;
+          right: 1%;
+          bottom: auto;
+        }
+        #place {
+          font-size: 17px;
+        }
+        #context {
+          font-size: 11px;
+          margin-top: 2px;
+        }
+        footer {
+          bottom: 2%;
+        }
+        footer p {
+          display: none;
+        }
+        .controls button,
+        .tools button,
+        select {
+          height: 34px;
+          min-width: 30px;
         }
       }
     </style>

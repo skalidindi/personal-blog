@@ -1,15 +1,33 @@
-import Image from "next/image";
+export const portraitSizes =
+  "(max-width: 800px) 102px, (max-width: 1070px) calc(21.5vw - 20px), 210px";
+export function sources(format: "webp" | "avif") {
+  return [128, 224, 336, 448, 672]
+    .map(
+      (width) => "/images/santosh-" + width + "." + format + " " + width + "w",
+    )
+    .join(", ");
+}
 
 export function UserPortrait() {
   return (
     <figure className="postcard">
-      <Image
-        alt="Self-portrait of Santosh Kalidindi"
-        src="/santosh.jpg"
-        width={480}
-        height={560}
-        priority
-      />
+      <picture>
+        <source
+          type="image/avif"
+          srcSet={sources("avif")}
+          sizes={portraitSizes}
+        />
+        <img
+          alt="Self-portrait of Santosh Kalidindi"
+          src="/images/santosh-448.webp"
+          srcSet={sources("webp")}
+          sizes={portraitSizes}
+          width={448}
+          height={509}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       <svg
         aria-hidden="true"
         viewBox="0 0 290 125"

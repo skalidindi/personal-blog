@@ -1,7 +1,7 @@
 const DEFAULT_SITE_URL = "https://www.santoshk.me";
 
 function resolveSiteUrl() {
-  const configuredUrl = process.env.SITE_URL ?? DEFAULT_SITE_URL;
+  const configuredUrl = import.meta.env.SITE_URL ?? DEFAULT_SITE_URL;
   let url: URL;
 
   try {

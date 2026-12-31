@@ -1,5 +1,4 @@
 import { ExternalLink } from "lucide-react";
-import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 
 export function MdxLink({
@@ -11,9 +10,9 @@ export function MdxLink({
     (href.startsWith("/") && !href.startsWith("//")) || href.startsWith("#");
   if (isInternal) {
     return (
-      <Link href={href} {...props}>
+      <a href={href} {...props}>
         {children}
-      </Link>
+      </a>
     );
   }
 

@@ -1,5 +1,5 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 
 import { TagList } from "@/components/TagList";
 import { formatDate } from "@/util/date";
@@ -26,7 +26,7 @@ export function PostLink({ post }: PostLinkProps) {
         <span>{post.readingTimeMinutes} min read</span>
       </div>
       <h2>
-        <Link href={`/blog/${post.slug}`}>
+        <Link to="/blog/$slug" params={{ slug: post.slug }}>
           {post.title} <ArrowUpRight size={22} aria-hidden="true" />
         </Link>
       </h2>

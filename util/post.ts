@@ -1,8 +1,9 @@
 import GithubSlugger from "github-slugger";
-import { notFound } from "next/navigation";
 import { cache, type ComponentType } from "react";
 
 import { loadPostSources } from "@/util/post-sources";
+
+import { tagSlug } from "./tag";
 
 const WORDS_PER_MINUTE = 220;
 const POST_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -313,24 +314,6 @@ export async function getPosts(options: FilterOptions = {}) {
 
 export async function getPublishedPosts() {
   return filterAndSortPosts(await loadPosts());
-}
-
-export async function getPost(slug: string) {
-  const post = (await getPosts()).find((candidate) => candidate.slug === slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  return post;
-}
-
-export function tagSlug(tag: string) {
-  return tag
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 export async function getTags() {

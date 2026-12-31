@@ -182,3 +182,102 @@
     margin-top: 7px;
   }
 }
+.home article {
+  min-width: 0;
+}
+.intro p {
+  text-wrap: pretty;
+}
+.home nav a {
+  min-height: 36px;
+}
+.socials a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+}
+@media (min-width: 801px) and (max-width: 1090px) {
+  .home nav {
+    gap: 18px;
+    font-size: 16px;
+  }
+  .home .socials {
+    padding-left: 18px;
+    gap: 14px;
+  }
+  .postcard svg {
+    width: 103%;
+    left: -8%;
+  }
+}
+@media (max-width: 800px) {
+  .home {
+    padding-block: clamp(68px, 10svh, 112px);
+  }
+  .home .postcard svg {
+    width: min(140%, 38vw);
+  }
+  .home .socials {
+    gap: 12px;
+  }
+  .home .socials a {
+    min-width: 32px;
+  }
+  .home nav {
+    row-gap: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .home .socials {
+    border: 0;
+    width: 100%;
+    padding: 0;
+    margin: 6px 0 0;
+    gap: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .home nav {
+    column-gap: 11px;
+    font-size: 14px;
+  }
+  .home nav a {
+    gap: 2px;
+  }
+  .home .postcard svg {
+    left: 110%;
+  }
+}
+@media (max-height: 550px) and (min-width: 520px) and (max-width: 800px) {
+  .home {
+    padding-block: 56px 24px;
+  }
+  .home article {
+    max-width: 660px;
+  }
+  .postcard {
+    position: absolute;
+    left: auto;
+    right: 2%;
+    top: 12%;
+    width: 20%;
+    margin: 0;
+  }
+  .home .postcard svg {
+    left: -15%;
+    top: 112%;
+    width: 110%;
+    transform: rotate(-7deg);
+  }
+  .home h1 {
+    font-size: clamp(34px, 6vw, 46px);
+  }
+  .intro {
+    max-width: 69%;
+    font-size: 16px;
+    margin: 24px 0;
+  }
+  .intro p + p {
+    margin-top: 12px;
+  }
+}

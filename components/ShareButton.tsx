@@ -1,6 +1,5 @@
-"use client";
-
 import { Share2 } from "lucide-react";
+import { useState } from "react";
 
 export function ShareButton({
   title,
@@ -11,33 +10,30 @@ export function ShareButton({
   text: string;
   path: string;
 }) {
-  const handleShare = async () => {
-    const url = `${window.location.origin}/blog/${path}`;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title,
-          text,
-          url,
-        });
-      } catch (error) {
-        console.warn("Error sharing content:", error);
+  const [status, setStatus] = useState("Share");
+  async function share() {
+    const url = new URL("/blog/" + path, window.location.origin).href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, text, url });
+        return;
       }
-    } else {
-      console.warn("Web Share API is not supported in this browser.");
+      await navigator.clipboard.writeText(url);
+      setStatus("Link copied");
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setStatus("Copy the URL from your address bar");
     }
-  };
-
+  }
   return (
     <button
-      aria-label={`Share ${title}`}
-      className="inline-flex transform cursor-pointer items-center gap-2 transition-transform hover:text-blue-500 active:scale-95 active:text-blue-500"
-      onClick={handleShare}
+      aria-label={status === "Share" ? "Share " + title : status}
       type="button"
+      onClick={share}
+      className="inline-flex w-fit cursor-pointer items-center gap-2 hover:text-blue-500 active:scale-95"
     >
-      <Share2 aria-hidden="true" size={18} />
-      <span>Share</span>
+      <Share2 size={18} aria-hidden="true" />
+      <span aria-live="polite">{status}</span>
     </button>
   );
 }

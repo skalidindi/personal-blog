@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "./home.css";
+@import "./journal.css";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: var(--color-stone-50);
+  --foreground: var(--color-gray-800);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.dark {
+  --background: var(--color-gray-950);
+  --foreground: var(--color-white);
+  color-scheme: dark;
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, [tabindex="0"]):focus-visible {
+  border-radius: 0.25rem;
+  outline: 3px solid var(--color-blue-500);
+  outline-offset: 3px;
+}
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+  animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(root) {
+    animation-name: enter;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-new(*),
+  ::view-transition-old(*) {
+    animation: none !important;
+  }
+}
+html {
+  background: #f8f9fc;
+}
+html.dark {
+  background: #101421;
+}
+
+.theme-switch {
+  view-transition-name: theme-switch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(theme-switch) {
+    animation-duration: 150ms;
+  }
+}

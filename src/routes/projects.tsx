@@ -1,23 +1,20 @@
 import { SiGithub } from "@icons-pack/react-simple-icons";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
 
 import { BackNav } from "@/components/BackNav";
 import { SectionHeader } from "@/components/SectionHeader";
 import { projects } from "@/util/projects";
 
+import { pageHead } from "../meta";
 const title = "Projects";
 const description = "Things I have built and published.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/projects" },
-  openGraph: { type: "website", url: "/projects", title, description },
-  twitter: { card: "summary_large_image", title, description },
-};
-
-export default function Projects() {
+export const Route = createFileRoute("/projects")({
+  component: Projects,
+  head: () => pageHead("/projects", title, description),
+});
+function Projects() {
   return (
     <main className="journal">
       <BackNav href="/" heading="Home" />
