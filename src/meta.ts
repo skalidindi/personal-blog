@@ -1,5 +1,10 @@
 import type { PostMetadata } from "@/util/post";
 import { absoluteUrl, siteConfig } from "@/util/site";
+
+import generated from "./cards.gen.json";
+
+const cards: Record<string, string> = generated;
+
 export function pageHead(
   path: string,
   title: string,
@@ -7,10 +12,11 @@ export function pageHead(
   post?: PostMetadata,
 ) {
   const url = absoluteUrl(path);
-  const image = absoluteUrl(
-    post?.socialImage ??
-      (post ? path + "/opengraph-image" : "/opengraph-image"),
-  );
+  const image = absoluteUrl(post?.socialImage ?? cards[path] ?? cards["/"]);
+  const alt =
+    path === "/"
+      ? siteConfig.name + " · Software engineer in the SF Bay Area"
+      : title + " · " + siteConfig.name;
   return {
     meta: [
       { title: path === "/" ? title : title + " | " + siteConfig.name },
@@ -21,6 +27,15 @@ export function pageHead(
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: image },
+      ...(!post?.socialImage
+        ? [
+            { property: "og:image:type", content: "image/png" },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { property: "og:image:alt", content: alt },
+            { name: "twitter:image:alt", content: alt },
+          ]
+        : []),
       { property: "og:type", content: post ? "article" : "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },

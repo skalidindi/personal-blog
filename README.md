@@ -26,7 +26,7 @@ pnpm dev
 Open <http://localhost:3000>. `pnpm dev` enables Fast Refresh. `pnpm start`
 serves the most recent production build without watching source files.
 Restart the dev server after editing post metadata, media, or travel data.
-To rebuild only the globe, run `pnpm globe`.
+To rebuild the globe and its social card, run `pnpm globe`.
 
 ## Quality checks
 
@@ -213,3 +213,16 @@ Counts include direct globe loads, project website or source clicks, and homepag
 social or email clicks. They measure actions, not unique people or completed visits
 to external sites. The Worker stores only allowlisted labels. Blocked beacons can
 undercount and automated requests can overcount.
+
+## Performance budgets
+
+Run `pnpm build && pnpm perf` after installing Playwright Chromium. CI reuses
+the production build after browser tests. The mobile audits cover home,
+projects, the blog and a published article. A missed threshold triggers two
+more runs and each metric uses its median. GitHub Actions publishes the results
+in the job summary and keeps the HTML reports for seven days.
+
+- Minimum scores are 95 for performance, SEO and best practices and 100 for accessibility.
+- Maximum LCP is 2.5 seconds, CLS is 0.1 and total blocking time is 200 ms.
+- Initial decoded JavaScript is capped at 410 KiB per page. The standalone globe
+  has a separate 175 KiB gzip budget.

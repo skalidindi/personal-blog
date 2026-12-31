@@ -1,20 +1,7 @@
 import type { PostMetadata } from "./post";
 import { absoluteUrl, siteConfig } from "./site";
-
-export function escapeXml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&apos;",
-    };
-
-    return entities[character];
-  });
-}
-
+import { escapeXml } from "./xml";
+export { escapeXml };
 export function buildRssFeed(posts: PostMetadata[]) {
   const items = posts
     .filter((post) => !post.draft)

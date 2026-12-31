@@ -251,12 +251,35 @@ test("an unknown blog slug returns a navigable 404", async ({ page }) => {
 
   expect(response?.status()).toBe(404);
   await expect(
-    page.getByRole("heading", { name: "Page not found" }),
+    page.getByRole("heading", { name: /Looks like you’re lost/ }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "Return home" })).toHaveAttribute(
     "href",
     "/",
   );
+});
+
+test("unknown paths show the globe 404 on small screens with reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await page.setViewportSize({ width: 320, height: 568 });
+  const response = await page.goto("/off-the-map");
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle(/Page not found/);
+  await expect(page.locator(".meridian").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.getByRole("link", { name: "The globe" })).toHaveAttribute(
+    "href",
+    "/where.html",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.getByRole("link", { name: "Return home" }).click();
+  await expect(page).toHaveURL("/");
 });
 
 test("SEO feeds and crawler endpoints advertise their content types", async ({
