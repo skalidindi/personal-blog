@@ -180,8 +180,9 @@ links working through redirects. Use `socialImage` for a custom post image.
 The `personal-blog` Worker serves [www.santoshk.me](https://www.santoshk.me).
 The existing Workers Builds configuration uses the production branch `main`
 with `pnpm check && pnpm build` followed by `pnpm exec cf deploy --prebuilt`.
-Non-production branches use `pnpm exec cf previews deploy --prebuilt` as the
-version command in Workers Builds.
+Workers Builds needs a separate preview artifact for non-production branches.
+Set the version command to
+`CLOUDFLARE_PREVIEW_BUILD=true pnpm build && pnpm exec cf previews deploy --prebuilt`.
 Validate locally with `pnpm test:e2e` and `pnpm exec cf deploy --prebuilt --dry-run`.
 The Worker entry is `src/server.ts`. Its bindings are in `cloudflare.config.ts`.
 Keep the static asset headers and the Worker policy in sync.
