@@ -1,6 +1,9 @@
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, Sunrise, Sunset } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { sfLight } from "../util/sun";
+
+const icons = { night: Moon, day: Sun, sunrise: Sunrise, sunset: Sunset };
 const timeZone = "America/Los_Angeles";
 
 export function SFClock() {
@@ -27,17 +30,11 @@ export function SFClock() {
     hour: "numeric",
     minute: "2-digit",
   });
-  const hour = Number(
-    now.toLocaleTimeString("en-US", {
-      timeZone,
-      hour: "2-digit",
-      hourCycle: "h23",
-    }),
-  );
-  const Icon = hour >= 6 && hour < 18 ? Sun : Moon;
+  const phase = sfLight(now.getTime());
+  const Icon = icons[phase];
   return (
     <figcaption className="sf-clock">
-      <Icon size={14} aria-hidden="true" />
+      <Icon data-light={phase} size={14} aria-hidden="true" />
       <span>
         SF<span className="bay-area"> Bay Area</span>
       </span>

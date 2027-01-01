@@ -120,6 +120,12 @@
 .sf-clock svg {
   color: #415be1;
 }
+.sf-clock svg[data-light="day"] {
+  color: #b66a09;
+}
+.sf-clock svg:is([data-light="sunrise"], [data-light="sunset"]) {
+  color: #ce593b;
+}
 .sf-clock time {
   font-weight: 600;
   color: #17213b;

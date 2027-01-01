@@ -17,8 +17,8 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: styles },
-      { rel: "icon", type: "image/png", href: "/images/icon-48.png" },
-      { rel: "apple-touch-icon", href: "/images/icon-180.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/plane.svg" },
+      { rel: "apple-touch-icon", href: "/images/icon-180.png?v=2" },
       { rel: "alternate", type: "application/rss+xml", href: "/rss.xml" },
     ],
   }),
