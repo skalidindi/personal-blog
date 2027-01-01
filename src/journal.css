@@ -95,6 +95,16 @@
 .reading {
   padding-inline: max(6vw, (100vw - 1024px) / 2);
 }
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
 .reading-header h1 {
   font-size: clamp(38px, 5vw, 68px);
   font-weight: 650;
