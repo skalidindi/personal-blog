@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { BackNav } from "@/components/BackNav";
+import { ProjectLink } from "@/components/ProjectLink";
 import { SectionHeader } from "@/components/SectionHeader";
 import { trackLink } from "@/util/events";
 import { projects } from "@/util/projects";
@@ -26,14 +27,7 @@ function Projects() {
         {projects.map((project) => (
           <article key={project.name} className="entry">
             <h2>
-              <a
-                href={project.href}
-                {...trackLink(`project/${project.id}/website`)}
-                rel="noopener noreferrer external"
-                target="_blank"
-              >
-                {project.name}
-              </a>
+              <ProjectLink project={project}>{project.name}</ProjectLink>
             </h2>
             <p>{project.description}</p>
             <ul aria-label="Technologies" className="labels">
@@ -42,14 +36,9 @@ function Projects() {
               ))}
             </ul>
             <div className="section-links">
-              <a
-                href={project.href}
-                {...trackLink(`project/${project.id}/website`)}
-                rel="noopener noreferrer external"
-                target="_blank"
-              >
+              <ProjectLink project={project}>
                 Website <ArrowUpRight aria-hidden="true" size={17} />
-              </a>
+              </ProjectLink>
               <a
                 href={project.sourceHref}
                 {...trackLink(`project/${project.id}/source`)}

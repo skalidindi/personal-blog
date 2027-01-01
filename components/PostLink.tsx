@@ -25,7 +25,10 @@ export function PostLink({ post }: PostLinkProps) {
         <span aria-hidden="true">/</span>
         <span>{post.readingTimeMinutes} min read</span>
       </div>
-      <h2>
+      <h2
+        className="post-title"
+        style={{ viewTransitionName: "article-" + post.slug }}
+      >
         <Link to="/blog/$slug" params={{ slug: post.slug }}>
           {post.title} <ArrowUpRight size={22} aria-hidden="true" />
         </Link>

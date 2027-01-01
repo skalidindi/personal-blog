@@ -236,3 +236,31 @@
   background: var(--accent);
   color: var(--background);
 }
+
+.project-preview {
+  position: fixed;
+  pointer-events: none;
+  width: 440px;
+  height: auto;
+  z-index: 4;
+  border-radius: 13px;
+  box-shadow:
+    0 10px 34px #10142128,
+    0 1px 4px #10142120;
+}
+@media (max-width: 719px), (hover: none), (pointer: coarse) {
+  .project-preview {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview {
+    animation: show-project 140ms ease-out;
+  }
+  @keyframes show-project {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.985);
+    }
+  }
+}

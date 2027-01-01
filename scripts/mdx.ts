@@ -25,6 +25,7 @@ const compiler = mdx({
           "tsx",
           "typescript",
         ],
+        colorReplacements: { "github-dark": { "#6a737d": "#a0aab5" } },
         themes: {
           light: "github-light-high-contrast",
           dark: "github-dark",

@@ -39,7 +39,21 @@ export const Route = createRootRoute({
   ),
 });
 
-const theme = `try{const t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))}catch{}`;
+const beforePaint = `
+try {
+  const root = document.documentElement;
+  const theme = localStorage.getItem("theme");
+  root.classList.toggle("dark", theme === "dark" || (!theme && matchMedia("(prefers-color-scheme:dark)").matches));
+  if (!localStorage.getItem("signature-seen") && matchMedia("(prefers-reduced-motion:no-preference)").matches) {
+    root.classList.add("draw-signature");
+    document.addEventListener("animationend", function done(event) {
+      if (event.animationName !== "autograph") return;
+      document.removeEventListener("animationend", done);
+      root.classList.remove("draw-signature");
+      try { localStorage.setItem("signature-seen","1") } catch {}
+    });
+  }
+} catch {}`;
 function Document({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!import.meta.env.PROD || location.hostname !== "www.santoshk.me")
@@ -60,7 +74,7 @@ function Document({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: theme }} />
+        <script dangerouslySetInnerHTML={{ __html: beforePaint }} />
         <HeadContent />
         <meta
           name="theme-color"

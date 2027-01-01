@@ -81,4 +81,45 @@ html.dark {
   ::view-transition-group(theme-switch) {
     animation-duration: 150ms;
   }
+  .post-title {
+    view-transition-class: article-title;
+  }
+  ::view-transition-group(.article-title) {
+    animation-duration: 210ms;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .theme-reveal .post-title {
+    view-transition-name: none !important;
+  }
+  .theme-reveal::view-transition-old(root),
+  .theme-reveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  .theme-reveal::view-transition-new(root) {
+    animation: reveal-theme 260ms cubic-bezier(0.2, 0.65, 0.25, 1);
+  }
+  @keyframes reveal-theme {
+    from {
+      clip-path: circle(0 at var(--reveal-origin));
+    }
+    to {
+      clip-path: circle(142% at var(--reveal-origin));
+    }
+  }
+  .theme-reveal .theme-switch svg {
+    view-transition-name: theme-icon;
+  }
+  ::view-transition-new(theme-icon) {
+    animation: turn-icon 190ms ease-out;
+  }
+  ::view-transition-old(theme-icon) {
+    animation: turn-icon 130ms ease-in reverse;
+  }
+  @keyframes turn-icon {
+    from {
+      opacity: 0;
+      transform: rotate(-55deg) scale(0.7);
+    }
+  }
 }
