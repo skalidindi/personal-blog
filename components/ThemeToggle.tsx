@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { type MouseEvent, useRef } from "react";
 
 function setDarkMode(dark: boolean) {
   document.documentElement.classList.toggle("dark", dark);
@@ -12,8 +13,31 @@ function setDarkMode(dark: boolean) {
 }
 
 export function ThemeToggle() {
-  function toggleTheme() {
-    setDarkMode(!document.documentElement.classList.contains("dark"));
+  const active = useRef<ViewTransition | null>(null);
+  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+    const root = document.documentElement;
+    const apply = () => setDarkMode(!root.classList.contains("dark"));
+    if (
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      apply();
+      return;
+    }
+    active.current?.skipTransition();
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2,
+      y = rect.top + rect.height / 2;
+    root.style.setProperty("--reveal-origin", x + "px " + y + "px");
+    root.classList.add("theme-reveal");
+    const transition = document.startViewTransition(apply);
+    active.current = transition;
+    void transition.finished.then(() => {
+      if (active.current !== transition) return;
+      active.current = null;
+      root.classList.remove("theme-reveal");
+      root.style.removeProperty("--reveal-origin");
+    });
   }
 
   return (

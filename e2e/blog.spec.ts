@@ -246,6 +246,16 @@ test("the homepage, blog, and post pass accessibility scans", async ({
   }
 });
 
+test("dark mode keeps article code readable", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto(postPath);
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  const result = await new AxeBuilder({ page })
+    .withRules(["color-contrast"])
+    .analyze();
+  expect(result.violations).toEqual([]);
+});
+
 test("an unknown blog slug returns a navigable 404", async ({ page }) => {
   const response = await page.goto("/blog/not-a-real-post");
 

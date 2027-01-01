@@ -63,7 +63,12 @@ function PostPage() {
       <BackNav href="/blog" heading="Engineering notes" />
       <header className="reading-header grid max-w-3xl gap-4">
         <div>
-          <h1>{post.title}</h1>
+          <h1
+            className="post-title"
+            style={{ viewTransitionName: "article-" + post.slug }}
+          >
+            {post.title}
+          </h1>
           <p className="reading-summary">{post.description}</p>
         </div>
         <ShareButton
