@@ -74,7 +74,7 @@ try {
     }),
   );
   for (const size of [48, 180])
-    await sharp("media/icon.png")
+    await sharp("public/plane.svg", { density: 288 })
       .resize(size)
       .png({ palette: true })
       .toFile("public/images/icon-" + size + ".png");

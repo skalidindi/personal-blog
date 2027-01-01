@@ -1,3 +1,4 @@
+import { sunlight } from "../util/sun";
 import { atlas } from "./atlas";
 import {
   clamp,
@@ -196,6 +197,7 @@ uniform vec4 viewport;
 uniform float radius;
 uniform float density;
 uniform vec4 rotation;
+uniform vec3 sun;
 out vec3 tint;
 out float size;
 void main(){
@@ -207,11 +209,14 @@ void main(){
  gl_Position=vec4((xy/viewport.xy*2.-1.)*vec2(1.,-1.),0.,1.);
  size=(.48+.52*depth)*density;
  gl_PointSize=ceil(size)+2.;
- float shade=clamp(.6+dot(pos,vec2(.23,.36))-.16*depth,0.,1.);
+ float light=dot(point.xyz,sun);
+ float day=smoothstep(-.15,.15,light);
+ float shade=clamp(.57-.24*light-.14*depth,0.,1.);
  vec3 pale=mix(vec3(.71,.83,.99),vec3(.99,.94,.87),point.w);
  vec3 mid=mix(vec3(.47,.62,.91),vec3(1.,.82,.63),point.w);
  vec3 deep=mix(vec3(.29,.40,.75),vec3(1.,.57,.44),point.w);
  tint=mix(mix(pale,mid,min(shade*2.,1.)),deep,max(0.,shade*2.-1.));
+ tint*=mix(vec3(.66,.73,.88),vec3(1.),day);
 }`,
     );
     shader(
@@ -236,7 +241,14 @@ void main(){
     ready = true;
     gl.useProgram(program);
     uniforms = {};
-    for (const name of ["viewport", "rotation", "radius", "density", "opacity"])
+    for (const name of [
+      "viewport",
+      "rotation",
+      "radius",
+      "density",
+      "opacity",
+      "sun",
+    ])
       uniforms[name] = gl.getUniformLocation(program, name);
     for (const map of maps) map.buffer = null;
     gl.enableVertexAttribArray(0);
@@ -267,6 +279,7 @@ void main(){
       gl.uniform4f(uniforms.viewport, width, height, cx, cy);
       gl.uniform4f(uniforms.rotation, sl, cl, sa, ca);
       gl.uniform1f(uniforms.radius, r);
+      gl.uniform3fv(uniforms.sun, sun);
       if (weight < 1) drawLand(maps[low], 1 - weight);
       if (weight > 0) drawLand(maps[low + 1], weight);
     } else drawFallback(maps[Math.round(level)]);
@@ -448,13 +461,38 @@ void main(){
     ctx.arc(x, y, size, 0, 2 * PI);
     ctx.fill();
   }
+  let sun: Point;
+  let sunMinute = -1;
+  // The visible half of the day/night boundary projects to a half ellipse.
+  // Feather its edge with a few translucent passes on the cached ocean layer.
+  function night(x: number, y: number, depth: number) {
+    ctx.save();
+    ctx.rotate(atan2(y, x));
+    ctx.fillStyle = "rgba(2, 8, 36, .085)";
+    for (let i = -2; i <= 2; i++) {
+      const d = clamp(depth + i * 0.045 * (1 - depth * depth), -1, 1);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, PI / 2, 1.5 * PI);
+      ctx.ellipse(0, 0, r * abs(d), r, 0, -PI / 2, PI / 2, d > 0);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
   function globe() {
     const halo = ctx.createRadialGradient(0, 0, r * 0.96, 0, 0, 1.34 * r);
     halo.addColorStop(0, "#709aff74");
     halo.addColorStop(0.22, "#557fff30");
     halo.addColorStop(1, "#2846ad00");
     circle(0, 0, r * 1.34, halo);
-    const ocean = ctx.createRadialGradient(-r * 0.47, -r * 0.6, 0, 0, 0, r);
+    const [sunX, sunY, sunZ] = project(sun);
+    const ocean = ctx.createRadialGradient(
+      r * 0.68 * sunX,
+      r * 0.68 * sunY,
+      0,
+      0,
+      0,
+      r,
+    );
     ocean.addColorStop(0, "#395cae");
     ocean.addColorStop(0.56, "#152c65");
     ocean.addColorStop(0.93, "#081739");
@@ -476,6 +514,7 @@ void main(){
     }
     ctx.stroke();
     dots();
+    night(sunX, sunY, sunZ);
     const rim = ctx.createRadialGradient(0, 0, 0.89 * r, 0, 0, r);
     rim.addColorStop(0, "#97ccff00");
     rim.addColorStop(0.84, "#82adff35");
@@ -721,8 +760,13 @@ void main(){
     sa = sin(lat);
     ca = cos(lat);
     const view = [width, height, zoom, lon, lat].join("/");
-    if (view !== cachedView) {
-      paths = new WeakMap();
+    const minute = Math.floor(Date.now() / 60000);
+    if (view !== cachedView || minute !== sunMinute) {
+      if (minute !== sunMinute) {
+        sun = sunlight(minute * 60000);
+        sunMinute = minute;
+      }
+      if (view !== cachedView) paths = new WeakMap();
       ctx = oceanLayer;
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = "#d8e5ff";
