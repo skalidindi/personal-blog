@@ -342,3 +342,31 @@ test("private prerender cache files are not publicly accessible", async ({
   const response = await request.get("/_vinext/static-cache/index.json");
   expect(response.status()).toBe(404);
 });
+
+test("reading progress ends with the article and resets on navigation", async ({
+  page,
+}) => {
+  await page.goto(postPath);
+  const line = page.locator(".reading-progress");
+  const progress = () =>
+    line.evaluate((el) => el.getBoundingClientRect().width / innerWidth);
+  await expect.poll(progress).toBe(0);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const fraction of [0.5, 1]) {
+      await page.locator("article.prose").evaluate((article, ratio) => {
+        const end =
+          article.getBoundingClientRect().bottom + scrollY - innerHeight;
+        window.scrollTo({ top: Math.ceil(end * ratio), behavior: "instant" });
+      }, fraction);
+      await expect.poll(progress).toBeCloseTo(fraction, 2);
+    }
+  }
+  await page.getByRole("link", { name: "Engineering notes" }).click();
+  await expect(line).toHaveCount(0);
+  await page
+    .locator('a[href="' + postPath + '"]')
+    .first()
+    .click();
+  await expect.poll(progress).toBe(0);
+});

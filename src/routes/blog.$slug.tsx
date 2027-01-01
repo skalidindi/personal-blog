@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BackNav } from "@/components/BackNav";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { ShareButton } from "@/components/ShareButton";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TagList } from "@/components/TagList";
@@ -60,6 +61,7 @@ function PostPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         type="application/ld+json"
       />
+      <ReadingProgress key={post.slug} />
       <BackNav href="/blog" heading="Engineering notes" />
       <header className="reading-header grid max-w-3xl gap-4">
         <div>
