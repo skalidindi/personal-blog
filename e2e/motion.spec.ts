@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the signature only draws once and the portrait takes a short flight", async ({
+test("the signature only draws once and the plane flies the loop and returns to rest", async ({
   page,
 }) => {
   await page.goto("/");
@@ -12,18 +12,43 @@ test("the signature only draws once and the portrait takes a short flight", asyn
     "animation-name",
     "none",
   );
+  await expect(page.locator(".sf-clock time")).toBeVisible();
+  const trail = page.locator(".postcard > svg");
+  await trail.evaluate((svg: SVGSVGElement) => svg.pauseAnimations());
   await page.locator(".postcard").hover();
-  await expect
-    .poll(() =>
-      page.locator("animateMotion").evaluate((el: SVGAnimateMotionElement) => {
-        try {
-          return Number.isFinite(el.getStartTime());
-        } catch {
-          return false;
-        }
-      }),
-    )
-    .toBe(true);
+  const [start, turn, landed] = await trail.evaluate((svg: SVGSVGElement) => {
+    const plane = svg.querySelector<SVGPathElement>(".paper-plane path")!;
+    const path = svg.querySelector("path")!;
+    const begin = svg.getCurrentTime();
+    return [0.08, 0.43, 0.91].map((t) => {
+      svg.setCurrentTime(begin + t);
+      const m = path.getCTM()!.inverse().multiply(plane.getCTM()!);
+      return {
+        x: m.e,
+        y: m.f,
+        scale: Math.hypot(m.a, m.b),
+        angle: Math.atan2(m.b, m.a),
+      };
+    });
+  });
+  expect(start.x).toBeLessThan(-190);
+  expect(start.scale).toBeLessThan(1);
+  expect(Math.abs(turn.angle)).toBeGreaterThan(1);
+  expect(landed.x).toBeCloseTo(0);
+  expect(landed.y).toBeCloseTo(0);
+  expect(landed.scale).toBeCloseTo(1);
+  expect(landed.angle).toBeCloseTo(0);
+});
+
+test("the SF clock follows the Pacific daylight saving change", async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date("2026-03-08T09:59:30Z") });
+  await page.goto("/");
+  const clock = page.locator(".sf-clock time");
+  await expect(clock).toHaveText("1:59 AM");
+  await page.clock.fastForward(30000);
+  await expect(clock).toHaveText("3:00 AM");
 });
 
 test("Pastry previews load on intent and dismiss without taking focus", async ({
