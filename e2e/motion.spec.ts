@@ -1,17 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("the signature only draws once and the plane flies the loop and returns to rest", async ({
-  page,
-}) => {
+test("the underline draws on every homepage load", async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener("animationend", (event) => {
+      if (
+        event.animationName === "autograph" &&
+        event.target instanceof SVGElement
+      )
+        event.target.setAttribute("data-drawn", "true");
+    });
+  });
+  const underline = page.locator(".home h1 svg");
   await page.goto("/");
-  await page.waitForFunction(
-    () => localStorage.getItem("signature-seen") === "1",
-  );
+  await expect(underline).toHaveAttribute("data-drawn", "true");
   await page.reload();
-  await expect(page.locator(".home h1 svg")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
+  await expect(underline).toHaveAttribute("data-drawn", "true");
+});
+
+test("the plane flies the loop and returns to rest", async ({ page }) => {
+  await page.goto("/");
   await expect(page.locator(".sf-clock time")).toBeVisible();
   const trail = page.locator(".postcard > svg");
   await trail.evaluate((svg: SVGSVGElement) => svg.pauseAnimations());
